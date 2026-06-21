@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🥗 Calorie Tracker & Macro Dashboard</title>
+
+    <!-- Tailwind CSS via CDN (no install needed) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter for clean, modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Apply Inter font globally */
+      * { font-family: 'Inter', sans-serif; }
+
+      /* ── Progress Bar Animations ──────────────────────────── */
+      /* Smooth width transition for all progress bars */
+      .progress-fill {
+        transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+                    background-color 0.5s ease;
+      }
+
+      /* ── Budget Exceeded Effects ──────────────────────────── */
+      /* Red glow pulse when user goes over their calorie budget */
+      @keyframes glowPulse {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(220, 20, 60, 0.5); }
+        50%       { box-shadow: 0 0 16px 4px rgba(220, 20, 60, 0.25); }
+      }
+      .exceeded-glow { animation: glowPulse 2s ease-in-out infinite; }
+
+      /* ── Card Entrance Animation ──────────────────────────── */
+      /* Cards fade in and slide up when they appear */
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(16px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      .fade-up { animation: fadeUp 0.4s ease-out forwards; }
+
+      /* ── Meal Row Entrance ────────────────────────────────── */
+      @keyframes slideIn {
+        from { opacity: 0; transform: translateX(-10px); }
+        to   { opacity: 1; transform: translateX(0); }
+      }
+      .slide-in { animation: slideIn 0.3s ease-out forwards; }
+
+      /* ── Modal Entrance ───────────────────────────────────── */
+      @keyframes scaleIn {
+        from { opacity: 0; transform: scale(0.85); }
+        to   { opacity: 1; transform: scale(1); }
+      }
+      .modal-in { animation: scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+      /* ── Scan Button Shimmer Effect ───────────────────────── */
+      @keyframes shimmer {
+        0%   { background-position: -200% center; }
+        100% { background-position: 200% center; }
+      }
+      .shimmer {
+        background: linear-gradient(90deg, #7c3aed 25%, #a855f7 50%, #7c3aed 75%);
+        background-size: 200% auto;
+        animation: shimmer 2s linear infinite;
+      }
+
+      /* ── Custom Scrollbar ─────────────────────────────────── */
+      ::-webkit-scrollbar       { width: 6px; }
+      ::-webkit-scrollbar-track { background: #f1f5f9; }
+      ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    </style>
+  </head>
+  <body class="bg-slate-100 min-h-screen">
+    <!-- React mounts here -->
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
